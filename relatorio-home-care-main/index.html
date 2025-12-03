@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tempo Médio de Contratos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+            border-radius: 8px;
+        }
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+        .reports-list {
+            margin-top: 30px;
+            text-align: left;
+        }
+        .report-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .report-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .report-item a:hover {
+            text-decoration: underline;
+        }
+        .report-date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .instructions {
+            background: #e8f4fd;
+            border: 1px solid #3498db;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+            color: #555;
+        }
+        .instructions li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Calculadora de Tempo Médio</h1>
+        <p class="subtitle">Análise de Contratos - Home Cares vs Particulares</p>
+        
+        <div class="info-box">
+            <h3>📋 Sobre o Projeto</h3>
+            <p>Esta aplicação calcula o tempo médio que itens ficam dentro de contratos, baseando-se em arquivos Excel de entregas e retiradas.</p>
+            <p><strong>Funcionalidades:</strong> Detecção automática de colunas, cálculo de tempo médio, categorização (Empresas/Particulares) e relatórios interativos.</p>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 Como Usar</h3>
+            <ol>
+                <li>Coloque os arquivos Excel nas pastas <code>data/entregas/</code> e <code>data/retiradas/</code></li>
+                <li>Execute o comando: <code>python app.py</code></li>
+                <li>O relatório HTML será gerado na pasta <code>output/</code></li>
+                <li>Abra o relatório no navegador para visualizar os dados</li>
+            </ol>
+        </div>
+
+        <div class="info-box" style="margin-top: 30px;">
+            <h3>📄 Relatórios Gerados</h3>
+            <p>Os relatórios são gerados automaticamente na pasta <code>output/</code> quando você executa o script.</p>
+            <p style="margin-top: 15px;"><strong>Para ver os relatórios:</strong></p>
+            <ol style="margin-left: 20px; margin-top: 10px; color: #555;">
+                <li>Execute: <code>python app.py</code></li>
+                <li>Abra a pasta <code>output/</code></li>
+                <li>Clique no arquivo HTML mais recente</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="#" class="btn" onclick="window.location.reload()">🔄 Atualizar Página</a>
+            <a href="https://github.com" class="btn btn-secondary" target="_blank">📦 Ver no GitHub</a>
+        </div>
+
+        <div class="footer">
+            <p>Desenvolvido para análise de contratos | Trabalho Acadêmico</p>
+        </div>
+    </div>
+
+    <script>
+        function listarRelatorios() {
+            fetch('output/')
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const links = Array.from(doc.querySelectorAll('a[href$=".html"]'))
+                        .map(link => link.href.split('/').pop())
+                        .filter(name => name.startsWith('relatorio_'))
+                        .sort()
+                        .reverse();
+                    
+                    if (links.length > 0) {
+                        const container = document.createElement('div');
+                        container.className = 'reports-list';
+                        container.style.display = 'block';
+                        container.innerHTML = '<h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">📄 Relatórios Disponíveis</h3>';
+                        
+                        const reportsList = document.createElement('div');
+                        reportsList.id = 'reportsList';
+                        
+                        links.slice(0, 5).forEach(fileName => {
+                            const reportItem = document.createElement('div');
+                            reportItem.className = 'report-item';
+                            
+                            const reportLink = document.createElement('a');
+                            reportLink.href = 'output/' + fileName;
+                            reportLink.textContent = fileName.replace('relatorio_', '').replace('.html', '').replace(/_/g, ' ');
+                            reportLink.target = '_blank';
+                            
+                            const dateSpan = document.createElement('span');
+                            dateSpan.className = 'report-date';
+                            dateSpan.textContent = 'Abrir →';
+                            
+                            reportItem.appendChild(reportLink);
+                            reportItem.appendChild(dateSpan);
+                            reportsList.appendChild(reportItem);
+                        });
+                        
+                        container.appendChild(reportsList);
+                        document.querySelector('.container').insertBefore(container, document.querySelector('.footer'));
+                    }
+                })
+                .catch(() => {
+                    console.log('Relatórios serão listados quando disponíveis.');
+                });
+        }
+
+        window.onload = function() {
+            listarRelatorios();
+        };
+    </script>
+</body>
+</html>
+
